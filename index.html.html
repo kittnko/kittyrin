@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kittyrin.</title>
+<style>
+:root{--bg:#faf9f7;--panel:#fff;--ink:#252321;--muted:#89847f;--line:#eeeae5;--accent:#c8b7a6;--soft:#f3efeb;--shadow:0 12px 35px rgba(48,38,28,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0} .app{max-width:1180px;margin:auto;padding:28px 26px 130px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:-1.5px}.brand span{color:#b6a18d}.topnote{font-size:12px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}.sidebar,.panel,.player{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.sidebar{padding:20px;height:max-content;position:sticky;top:18px}.navlabel{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin:5px 0 12px}.navbtn{width:100%;text-align:left;background:transparent;color:#625d57;padding:10px 12px;border-radius:11px;margin:2px 0}.navbtn.active,.navbtn:hover{background:var(--soft);color:var(--ink)}.sidehint{font-size:12px;color:var(--muted);margin:20px 4px 2px}
+main{min-width:0}.hero{padding:28px 30px;background:linear-gradient(120deg,#f1ece6,#fbf9f6 70%);border-radius:22px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:1.8px;color:#8e7c6c;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-1px;margin:8px 0 4px}.hero p{color:var(--muted);margin:0}.toolbar{display:flex;gap:10px;margin:18px 0 24px}.search{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;outline:none}.search:focus,input:focus{border-color:#c8b7a6}.primary,.secondary,.tiny{border-radius:11px;padding:11px 15px}.primary{background:#292622;color:#fff}.secondary{background:var(--soft);color:#4d4741}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}.sectionhead h2{font-family:Georgia,serif;font-size:22px;font-weight:400;margin:0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;min-width:0}.cover{aspect-ratio:1;border-radius:11px;background:linear-gradient(145deg,#e9e1d8,#f7f3ef);display:grid;place-items:center;color:#8b7968;font-family:Georgia,serif;font-size:30px;margin-bottom:10px;overflow:hidden}.tile strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.tile small{color:var(--muted)}.panel{padding:22px;margin-top:18px}.empty{padding:24px;text-align:center;color:var(--muted);background:#fbfaf8;border:1px dashed #e6dfd7;border-radius:14px}.rowitem{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border-bottom:0}.mini-cover{width:44px;height:44px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:#8d7967;flex:none}.trackinfo{min-width:0;flex:1}.trackinfo strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trackinfo small{color:var(--muted)}.iconbtn{background:transparent;color:#766d64;padding:8px;border-radius:8px}.iconbtn:hover{background:var(--soft)}.player{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(900px,calc(100% - 28px));padding:12px 16px;display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,1.3fr) auto;align-items:center;gap:14px;z-index:5}.now{min-width:0}.now strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now small{color:var(--muted)}.controls{display:flex;align-items:center;justify-content:center;gap:10px}.play{width:38px;height:38px;border-radius:50%;background:#292622;color:white;font-size:16px}.playerlink{font-size:12px;color:#766d64;text-decoration:none}.playerlink:hover{text-decoration:underline}.modalback{position:fixed;inset:0;background:#211d19a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{width:min(540px,100%);background:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow)}.modal h2{font:24px Georgia,serif;margin:0 0 6px}.modal p{color:var(--muted);font-size:13px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:7px 0 13px;outline:none}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.playlistlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.playlist{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left}.playlist b{display:block}.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#292622;color:#fff;padding:10px 15px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1}
+@media(max-width:720px){.app{padding:18px 14px 125px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;gap:5px;overflow:auto;padding:9px}.sidebar .navlabel,.sidehint{display:none}.navbtn{white-space:nowrap;width:auto;margin:0}.hero{padding:22px}.hero h1{font-size:29px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.player{grid-template-columns:1fr auto;gap:6px}.controls{grid-column:2;grid-row:1}.playerlink{display:none}.now{grid-column:1;grid-row:1}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">kittyrin<span>.</span></div><div class="topnote">a little place for your music</div></header>
+<div class="layout">
+<aside class="sidebar">
+<div class="navlabel">menu</div>
+<button class="navbtn active" data-view="home">⌂ &nbsp; Home</button>
+<button class="navbtn" data-view="library">♫ &nbsp; Your library</button>
+<button class="navbtn" data-view="playlists">▤ &nbsp; Playlists</button>
+<button class="navbtn" data-view="favourites">♡ &nbsp; Liked songs</button>
+<div class="sidehint">Your collection stays on this device.</div>
+</aside>
+<main id="main">
+<section class="hero"><div class="eyebrow">your personal listening space</div><h1>A softer kind of soundtrack.</h1><p>Keep your favourite songs close, one playlist at a time.</p></section>
+<div class="toolbar"><input id="search" class="search" placeholder="Find a song in your library…" aria-label="Search your library"><button class="primary" id="addSong">＋ Add song</button></div>
+<div class="sectionhead"><h2 id="heading">Your music</h2><span class="muted" id="count"></span></div>
+<div id="content"></div>
+</main>
+</div>
+</div>
+<div class="player">
+<div class="now"><strong id="nowTitle">Nothing playing yet</strong><small id="nowArtist">Choose a song from your library</small></div>
+<div class="controls"><button class="iconbtn" id="prev" title="Previous">↶</button><button class="play" id="play" title="Play or pause">▶</button><button class="iconbtn" id="next" title="Next">↷</button></div>
+<a class="playerlink" id="youtubeLink" href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube ↗</a>
+</div>
+<div class="modalback" id="modalback"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Add a song</h2><p>Paste a YouTube video link or video ID. You can also add a song title and artist to keep it in your library.</p>
+<label class="muted" for="songTitle">Song title</label><input class="field" id="songTitle" placeholder="e.g. Ditto">
+<label class="muted" for="songArtist">Artist</label><input class="field" id="songArtist" placeholder="e.g. NewJeans">
+<label class="muted" for="songUrl">YouTube link or video ID</label><input class="field" id="songUrl" placeholder="https://www.youtube.com/watch?v=…">
+<div class="modalactions"><button class="secondary" id="cancel">Cancel</button><button class="primary" id="saveSong">Add to library</button></div>
+</div></div>
+<div class="modalback" id="playlistModal"><div class="modal" role="dialog" aria-modal="true"><h2>New playlist</h2><p>Give this playlist a name.</p><input class="field" id="playlistName" placeholder="e.g. late night songs"><div class="modalactions"><button class="secondary" id="cancelPlaylist">Cancel</button><button class="primary" id="savePlaylist">Create playlist</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='kittyrin_data_v1';
+let data=load(), view='home', currentId=null, playing=false, activePlaylist=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{songs:[],playlists:[],liked:[]}}catch{return {songs:[],playlists:[],liked:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function id(){return Math.random().toString(36).slice(2,10)}
+function videoId(raw){let s=raw.trim();if(/^[\w-]{11}$/.test(s))return s;try{let u=new URL(s);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1,12);if(u.searchParams.get('v'))return u.searchParams.get('v');let m=u.pathname.match(/\/(?:embed|shorts)\/([\w-]{11})/);if(m)return m[1]}catch{}return ''}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function songCard(s){return `<button class="tile" data-play="${s.id}"><div class="cover">♫</div><strong>${esc(s.title)}</strong><small>${esc(s.artist)}</small></button>`}
+function songRow(s){return `<div class="rowitem"><div class="mini-cover">♫</div><div class="trackinfo"><strong>${esc(s.title)}</strong><small>${esc(s.artist)}</small></div><button class="iconbtn" data-like="${s.id}" title="Like">${data.liked.includes(s.id)?'♥':'♡'}</button><button class="iconbtn" data-play="${s.id}" title="Play">▶</button><button class="iconbtn" data-menu="${s.id}" title="More">···</button></div>`}
+function render(){
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ const q=document.getElementById('search').value.toLowerCase();
+ let songs=data.songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q));
+ let title='Your music',html='';
+ if(view==='home'){title='Your music';let recent=songs.slice(-6).reverse();html=`<div class="sectionhead"><h2>Recently added</h2><span class="muted">${data.songs.length} songs</span></div>${recent.length?`<div class="grid">${recent.map(songCard).join('')}</div>`:'<div class="empty">Your music library is waiting.<br>Add a song using a YouTube link to get started.</div>'}<div class="sectionhead"><h2>Your playlists</h2><button class="secondary" id="newPlaylist">＋ New playlist</button></div>${playlistCards()}`}
+ if(view==='library'){title='Your library';html=songs.length?songs.slice().reverse().map(songRow).join(''):'<div class="empty">No songs here yet. Add a YouTube song to start your library.</div>'}
+ if(view==='favourites'){title='Liked songs';let liked=songs.filter(s=>data.liked.includes(s.id));html=liked.length?liked.map(songRow).join(''):'<div class="empty">Songs you like will appear here. Tap the ♡ beside a song.</div>'}
+ if(view==='playlists'){title='Your playlists';html=`<div class="sectionhead"><h2>Made by you</h2><button class="secondary" id="newPlaylist">＋ New playlist</button></div>${playlistCards()}`}
+ if(view==='playlist'){let p=data.playlists.find(x=>x.id===activePlaylist);title=p?p.name:'Playlist';let ps=p? p.songIds.map(id=>data.songs.find(s=>s.id===id)).filter(Boolean):[];html=`<div class="sectionhead"><h2>${esc(title)}</h2><button class="secondary" id="addToPlaylist">＋ Add songs</button></div>${ps.length?ps.map(songRow).join(''):'<div class="empty">This playlist is empty. Add songs from your library.</div>'}`}
+ document.getElementById('heading').textContent=title;document.getElementById('count').textContent=view==='playlist'?'':`${songs.length} in view`;document.getElementById('content').innerHTML=html;
+ document.getElementById('newPlaylist')?.addEventListener('click',openPlaylistModal);
+ document.getElementById('addToPlaylist')?.addEventListener('click',()=>{let p=data.playlists.find(x=>x.id===activePlaylist);if(!p)return;let available=data.songs.filter(s=>!p.songIds.includes(s.id));if(!available.length){toast('Add songs to your library first.');return}let choice=prompt('Type the song title to add:\n'+available.map(s=>s.title+' — '+s.artist).join('\n'));if(choice){let found=available.find(s=>s.title.toLowerCase()===choice.toLowerCase());if(found){p.songIds.push(found.id);save();render();toast('Added to playlist.')}else toast('Could not find that exact title.')}})
+}
+function playlistCards(){return data.playlists.length?`<div class="playlistlist">${data.playlists.map(p=>`<button class="playlist" data-pl="${p.id}"><div class="cover">♫</div><b>${esc(p.name)}</b><small class="muted">${p.songIds.length} songs</small></button>`).join('')}</div>`:'<div class="empty">Your playlists will live here.<br>Create one whenever you like.</div>'}
+function playSong(song){if(!song)return;currentId=song.id;playing=true;document.getElementById('nowTitle').textContent=song.title;document.getElementById('nowArtist').textContent=song.artist;document.getElementById('play').textContent='Ⅱ';document.getElementById('youtubeLink').href='https://www.youtube.com/watch?v='+song.videoId;let old=document.getElementById('ytFrame');if(old)old.remove();let frame=document.createElement('iframe');frame.id='ytFrame';frame.src='https://www.youtube.com/embed/'+song.videoId+'?autoplay=0&rel=0&enablejsapi=1';frame.title='YouTube music player';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='position:fixed;right:14px;bottom:88px;width:min(360px,calc(100% - 28px));aspect-ratio:16/9;border:0;border-radius:14px;box-shadow:0 8px 30px #0002;z-index:4;background:#000';document.body.appendChild(frame);toast('Playing through YouTube.')}
+function openAdd(){document.getElementById('modalback').style.display='flex';document.getElementById('songTitle').focus()}
+function closeAdd(){document.getElementById('modalback').style.display='none'}
+function openPlaylistModal(){document.getElementById('playlistModal').style.display='flex';document.getElementById('playlistName').focus()}
+document.getElementById('addSong').onclick=openAdd;document.getElementById('cancel').onclick=closeAdd;
+document.getElementById('saveSong').onclick=()=>{let title=document.getElementById('songTitle').value.trim(),artist=document.getElementById('songArtist').value.trim(),vid=videoId(document.getElementById('songUrl').value);if(!title||!artist||!vid){toast('Add a title, artist and valid YouTube video link.');return}data.songs.push({id:id(),title,artist,videoId:vid});save();['songTitle','songArtist','songUrl'].forEach(x=>document.getElementById(x).value='');closeAdd();render();toast('Song added to your library.')};
+document.getElementById('cancelPlaylist').onclick=()=>document.getElementById('playlistModal').style.display='none';
+document.getElementById('savePlaylist').onclick=()=>{let n=document.getElementById('playlistName').value.trim();if(!n)return;data.playlists.push({id:id(),name:n,songIds:[]});save();document.getElementById('playlistName').value='';document.getElementById('playlistModal').style.display='none';view='playlists';render();toast('Playlist created.')};
+document.getElementById('search').addEventListener('input',render);
+document.addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b){view=b.dataset.view;activePlaylist=null;render()}let p=e.target.closest('[data-pl]');if(p){activePlaylist=p.dataset.pl;view='playlist';render()}let play=e.target.closest('[data-play]');if(play){let s=data.songs.find(x=>x.id===play.dataset.play);playSong(s)}let like=e.target.closest('[data-like]');if(like){let i=data.liked.indexOf(like.dataset.like);if(i<0)data.liked.push(like.dataset.like);else data.liked.splice(i,1);save();render()}let menu=e.target.closest('[data-menu]');if(menu){let s=data.songs.find(x=>x.id===menu.dataset.menu);if(confirm('Remove "'+s.title+'" from your library?')){data.songs=data.songs.filter(x=>x.id!==s.id);data.liked=data.liked.filter(x=>x!==s.id);data.playlists.forEach(p=>p.songIds=p.songIds.filter(x=>x!==s.id));save();render();toast('Song removed.')}}});
+document.getElementById('play').onclick=()=>{if(!currentId){toast('Choose a song first.');return}let f=document.getElementById('ytFrame');if(!f){let s=data.songs.find(x=>x.id===currentId);playSong(s);return}playing=!playing;document.getElementById('play').textContent=playing?'Ⅱ':'▶';if(!playing){f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}else{f.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*')}};
+function step(dir){if(!data.songs.length)return;let i=data.songs.findIndex(s=>s.id===currentId);i=(i+dir+data.songs.length)%data.songs.length;playSong(data.songs[i])}
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+render();
+</script>
+</body></html>
